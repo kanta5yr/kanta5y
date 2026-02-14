@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>時計（秒付き）</title>
+  <style>
+    body {
+      background: #1e293b;
+      color: #f1f5f9;
+      font-family: sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      flex-direction: column;
+    }
+    .clock {
+      font-size: 6vw;
+      font-weight: bold;
+      letter-spacing: 0.1em;
+    }
+    .date {
+      font-size: 2vw;
+      margin-top: 10px;
+      opacity: 0.8;
+    }
+    .blink {
+      animation: blink 1s steps(1, start) infinite;
+    }
+    @keyframes blink {
+      50% { opacity: 0.2; }
+    }
+  </style>
+</head>
+<body>
+  <div class="clock" id="clock">--:--:--</div>
+  <div class="date" id="date">----/--/-- (---)</div>
+
+  <script>
+    const days = ["日", "月", "火", "水", "木", "金", "土"];
+
+    function pad(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const h = pad(now.getHours());
+      const m = pad(now.getMinutes());
+      const s = pad(now.getSeconds());
+      const colon = (s % 2 === 0) ? ":" : "<span class='blink'>:</span>";
+      document.getElementById("clock").innerHTML = `${h}${colon}${m}${colon}${s}`;
+
+      const y = now.getFullYear();
+      const mo = pad(now.getMonth() + 1);
+      const d = pad(now.getDate());
+      const w = days[now.getDay()];
+      document.getElementById("date").textContent = `${y}/${mo}/${d}（${w}）`;
+
+      setTimeout(updateClock, 1000 - now.getMilliseconds());
+    }
+
+    updateClock();
+  </script>
+</body>
+</html>
